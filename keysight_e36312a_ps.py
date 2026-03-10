@@ -119,8 +119,8 @@ class PS_CTL:
         onlist = []
         for chi in [1,2,3]:
             onlist.append(self.get_on_off(chi))
-        resv = ps.measure_voltages()   
-        resi = ps.measure_currents()   
+        resv = self.measure_voltages()   
+        resi = self.measure_currents()   
         res = list(zip([1,2,3], onlist, resv,resi))
         return res
 
@@ -132,9 +132,9 @@ class PS_CTL:
 
 if __name__ == "__main__":
     ps = PS_CTL()
-    ps.set_channel(channel=1, voltage=1,current=3)
-    ps.set_channel(channel=2, voltage=1,current=1)
-    ps.set_channel(channel=3, voltage=1,current=0.5)
+    ps.set_channel(channel=1, voltage=3,current=3)
+    ps.set_channel(channel=2, voltage=5,current=1)
+    ps.set_channel(channel=3, voltage=0.91,current=0.5)
     res = ps.measure()   
     print (res)
     exit()
@@ -144,8 +144,8 @@ if __name__ == "__main__":
     ps.off(channels=[3])
     time.sleep(2)
     ps.on(channels=[1,2,3])
-    time.sleep(2)
-    for i in range(10):
-        voltage = round(i*0.1,3)
-        ps.set_channel(channel=3, voltage=voltage,current=0.5)
-        time.sleep(2)
+    #time.sleep(2)
+    #for i in range(10):
+    #    voltage = round(i*0.1,3)
+    #    ps.set_channel(channel=3, voltage=voltage,current=0.5)
+    #    time.sleep(2)

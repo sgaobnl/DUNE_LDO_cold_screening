@@ -90,6 +90,7 @@ if __name__ == "__main__":
     dmm = Agilent34970A(slot=1, channels=[1, 2, 3, 4,5], nplc=10)
 
     data = dmm.read()
+    print (data)
     print("Scan result:")
     for ch, val in data.items():
         print(f"  CH{ch}: {val:.6f} V")

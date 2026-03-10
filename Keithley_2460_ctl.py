@@ -71,8 +71,8 @@ class Keithley2460:
     # Set current
     # -------------------------
     def set_current(self, current):
-        if not (-2.0 <= current <= 0.0):
-            raise ValueError("Current must be between -2 A and 0 A")
+        if not (-2.0 <= current <= 1.0):
+            raise ValueError("Current must be between -2 A and 1 A")
         self.inst.write(f"SOUR:CURR {current}")
 
     # -------------------------
@@ -109,12 +109,15 @@ if __name__ == "__main__":
 
     smu = Keithley2460( resource=RESOURCE, current_range=1.5, voltage_limit=5.0) 
     
-    smu.output_on()
-    
-    currents = [0.0, -0.5, -1.0, -1.5]
-    for current in currents:
-        seti, measv = smu.seti_measv(current, delay_s=5.0)
-        print(f"I = {seti:.3f} A, V = {measv:.6f} V")
+#    smu.output_on()
+#    
+#    currents = [0.0, -0.5, -1.0, -1.5]
+#    #currents = [0.0]
+#    for current in currents:
+#        seti, measv = smu.seti_measv(current, delay_s=1.0)
+#        print(f"I = {seti:.3f} A, V = {measv:.6f} V")
+#        input()
+#
     
     smu.set_current(-0.001)
     print("Final V:", smu.measure_voltage())

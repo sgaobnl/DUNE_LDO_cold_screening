@@ -1,0 +1,78 @@
+DUT0001: chip 1
+DUT0002-K07-U27
+DUT0003-K07-U27: no cap, cold, 1st
+DUT0004-K07-U27: 1600uF cold 2nd
+DUT0005-K07-U27: 3300uF cold 2nd
+DUT0006-K07-U27: no cap cold 2nd
+DUT0007-K07-U27: no cap cold 2nd, 50mA per step
+DUT0008-K07-U27: no cap cold 2nd, 100mA per step, 4.8V bias
+DUT0009-K07-U27: no cap cold 2nd, 100mA per step, 4.8V bias
+
+DUT0010-K02-U08: no cap cold 2nd, 100mA per step, 4.8V bias
+DUT0011-K02-U08: no cap cold 2nd, 100mA per step, 4.5V bias
+DUT0013-K38-U12: no cap cold 2nd, 100mA per step, 4.5V bias
+DUT0017-K38-U12: no cap cold 2nd, 100mA per step, 4.8V bias
+DUT0019-K38-U12: no cap cold 2nd, FEMB brd as load, 4.8V bias
+DUT0019-K38-U12: no cap cold 2nd, FEMB brd as load, 4.5V bias
+DUT0020-K38-U12: no cap cold 2nd, missing tracking
+current sequence 
+DUT0022-K38-U12: no cap cold 2nd, no load,  sense R measurement for Brd1
+DUT0023-K38-U12: no cap cold 2nd, no load,  sense R measurement for Brd1
+BRD1_DUT0024-K38-U12: no cap cold 2nd, FEMB load,  sense R applied
+
+
+.//TI388//BRD2_DUT0002.pkl : sense R calibration
+.//TI388//BRD2_DUT0002.pkl : sense R calibration applied and verified
+
+.//TI328//BRD1_DUT0001.pkl: sense R calibration
+.//TI328//BRD1_DUT0002.pkl: measurement
+
+.//TI328//BRD2_DUT0001.pkl: sense R calibration
+.//TI328//BRD2_DUT0002.pkl: measurement
+.//TI328//BRD2_DUT0003.pkl: measurement, same chip as BRD2_DUT0002.pkl
+
+
+.//TI898//BRD2_DUT0002.pkl: measurement K01/K34
+.//TI388//BRD1_DUT0002.pkl: measurement K07-U27
+.//TI388//BRD1_DUT0003.pkl: K02-8
+.//TI388//BRD2_DUT0003.pkl: K38-U12
+.//TI388//BRD2_DUT0002.pkl: K38-U12
+
+
+.//TI328//BRD2_DUT0011.pkl is retested of.//TI328//BRD1_DUT0006.pkl, same results 
+.//TI328//BRD1_DUT0012.pkl is retested of.//TI328//BRD2_DUT0010.pkl, same results 
+.//TI328//BRD1_DUT0013.pkl is retested of.//TI328//BRD2_DUT0010.pkl, same results 
+
+.//TI328//BRD1_DUT0014.pkl is retested of.//TI328//BRD2_DUT0010.pkl, no FEMB load
+.//TI328//BRD1_DUT0016.pkl is retested of.//TI328//BRD2_DUT0010.pkl, FEMB load
+
+
+.//TI328//BRD2_DUT0013.pkl is retested of.//TI328//BRD1_DUT0006.pkl, no FEMB load
+.//TI328//BRD2_DUT0014.pkl is retested of.//TI328//BRD1_DUT0006.pkl, FEMB load
+
+.//TI328//BRD1_DUT0015.pkl is retested of.//TI328//BRD2_DUT0009.pkl, FEMB load
+.//TI328//BRD1_DUT0017.pkl is retested of.//TI328//BRD2_DUT0009.pkl, no FEMB load
+
+
+.//TI328//BRD2_DUT0015.pkl is retested of.//TI328//BRD1_DUT0010.pkl, no FEMB load
+.//TI328//BRD2_DUT0016.pkl delete, forgot to add FEMb
+.//TI328//BRD2_DUT0017.pkl delete, forgot to add FEMb
+.//TI328//BRD2_DUT0018.pkl is retested of.//TI328//BRD1_DUT0010.pkl, FEMB load
+
+.//TI328//BRD1_DUT0018.pkl is retested of.//TI328//BRD1_DUT0009.pkl, FEMB load
+.//TI328//BRD1_DUT0019.pkl is retested of.//TI328//BRD1_DUT0009.pkl, no FEMB load
+
+.//TI328//BRD1_DUT0020.pkl is retested of.//TI328//BRD1_DUT0009.pkl, FEMB load
+.//TI328//BRD1_DUT0021.pkl is retested of.//TI328//BRD1_DUT0009.pkl, no FEMB load
+
+
+.//TI328//BRD1_DUT0023.pkl new chip
+.//TI328//BRD2_DUT0021.pkl new chip
+
+.//TI328//BRD1_DUT0024.pkl is retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.8V bias
+.//TI328//BRD1_DUT0025.pkl is retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 5.3V bias
+.//TI328//BRD1_DUT0026.pkl is retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.3V bias
+
+.//TI328//BRD2_DUT0022.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.8V bias
+.//TI328//BRD2_DUT0023.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.3V bias
+.//TI328//BRD2_DUT0024.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 5.3V bias
