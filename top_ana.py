@@ -123,18 +123,22 @@ def top_ana(fp):
                         pass_flg = False
     
     
-    if pass_flg:
-        plt.title(fp + " : PASS")
-        print (fp + " : PASS")
-    else:
-        plt.title(fp + " : FAIL")
-        print (fp + " : FAIL")
     plt.xlim((-0.1, 1.7))
     plt.legend()
     plt.xlabel("Load Current / A")
     plt.ylabel("LDO output / V")
     plt.grid(True)
+    if pass_flg:
+        plt.title(fp + " : PASS")
+        print (fp + " : PASS")
+        fig.savefig( fp[0:-4] +'''_PASS.png''')
+    else:
+        plt.title(fp + " : FAIL")
+        print (fp + " : FAIL")
+        fig.savefig( fp[0:-4] +'''_FAIL.png''')
+
     plt.show()
+
 
     return pass_flg
 
@@ -144,6 +148,11 @@ if __name__ == "__main__":
     fp = "./TI328/BRD1_DUT0006.pkl"
     fp = "./TI328/BRD1_DUT0011.pkl"
     fp = "./TI328/BRD2_DUT0010.pkl"
+    fp = "./TI278/BRD2_DUT0002.pkl"
+    fp = "./TI278/BRD1_DUT0002.pkl"
+    fp = "./TI278/BRD2_DUT0003.pkl"
+    fp = "./TI328_1/BRD1_DUT0008.pkl"
+    fp = "./TI328_1/BRD1_DUT0014.pkl"
     top_ana(fp)
 
 

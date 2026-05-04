@@ -73,6 +73,26 @@ BRD1_DUT0024-K38-U12: no cap cold 2nd, FEMB load,  sense R applied
 .//TI328//BRD1_DUT0025.pkl is retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 5.3V bias
 .//TI328//BRD1_DUT0026.pkl is retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.3V bias
 
-.//TI328//BRD2_DUT0022.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.8V bias
-.//TI328//BRD2_DUT0023.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 4.3V bias
-.//TI328//BRD2_DUT0024.pkl retested of.//TI328//BRD1_DUT0006.pkl (or 08?), no FEMB load. 5.3V bias
+
+.//TI328//BRD2_DUT0022.pkl retested of.//TI328//BRD1_DUT000?.pkl  no FEMB load. 4.8V bias
+.//TI328//BRD2_DUT0023.pkl retested of.//TI328//BRD1_DUT000?.pkl  no FEMB load. 4.3V bias
+.//TI328//BRD2_DUT0024.pkl retested of.//TI328//BRD1_DUT000?.pkl  no FEMB load. 5.3V bias
+.//TI328//BRD2_DUT0025.pkl retested of.//TI328//BRD1_DUT000?.pkl  FEMB load. 4.8V bias
+A good chip
+
+
+03/10
+.//TI328//BRD1_DUT0027.pkl is retested of.//TI328//BRD2_DUT0005.pkl 
+.//TI328//BRD1_DUT0029.pkl is retested of.//TI328//BRD2_DUT0006.pkl 
+
+.//TI328//BRD2_DUT0026.pkl is retested of.//TI328//BRD2_DUT0007.pkl 
+
+.//TI328//BRD1_DUT0030.pkl is retested of.//TI328//BRD2_DUT0008.pkl 
+
+
+.//TI328//BRD2_DUT0027.pkl is retested of.//TI328//BRD1_DUT0005.pkl 
+.//TI328//BRD1_DUT0031.pkl is retested of.//TI328//BRD1_DUT0007.pkl 
+
+
+.//TI328//BRD2_DUT0028.pkl retested of.//TI328//BRD1_DUT0006.pkl (?), FEMB load. 4.8V bias
+.//TI328//BRD1_DUT0032.pkl retested of.//TI328//BRD2_DUT0009.pkl (?) , FEMB load. 4.8V bias

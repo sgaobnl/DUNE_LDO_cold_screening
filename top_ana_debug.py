@@ -144,6 +144,10 @@ if __name__ == "__main__":
     fp = "./TI328/BRD2_DUT0023.pkl" #*
     fp = "./TI328/BRD1_DUT0008.pkl" #*
     fp = "./TI328/BRD2_DUT0024.pkl" #*
+    fp = "./TI328/BRD2_DUT0025.pkl" #*
+    fp = "./TI328/BRD2_DUT0026.pkl" #*
+    fp = "./TI328/BRD1_DUT0030.pkl" #*
+    fp = "./TI328/BRD1_DUT0032.pkl" #*
 #    fp = "./TI388/DUT0019.pkl" #*
 #    fp = "./TI388/DUT0020.pkl" #*
 

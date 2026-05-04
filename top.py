@@ -114,8 +114,8 @@ def run_current_sweep(smu, ps, dmm,
 
     smuci = 0
     while True:
-        #if (round(ch1v,3) == round(3.0, 3)) and (round(ch3v,3) == round(0.825, 3)):
-        if (round(ch3v,3) == round(0.825, 3)):
+        if (round(ch1v,3) == round(3.0, 3)) and (round(ch3v,3) == round(0.825, 3)):
+        #if (round(ch3v,3) == round(0.825, 3)):
             smucs = smucs_l
         else:
             smucs = smucs_s
@@ -225,13 +225,16 @@ def run_sequence_RT():
             print ('LDO output voltage at RT is in range')
         else:
             pass
-            #raise ValueError("Error: LDO output voltage at RT is out of range")
+            raise ValueError("Error: LDO output voltage at RT is out of range")
 
     except ValueError as e:
         print (e)
         safe_shutdown(smu, ps, dmm)
-        print ("Exit!")
-        exit()
+        yorn = input ("Exit!(Y/N): ")
+        if 'y' in yorn or 'Y' in yorn:
+            exit()
+        else:
+            pass
     finally:
         # Step 8
         safe_shutdown(smu, ps, dmm)
@@ -241,13 +244,13 @@ def run_sequence_RT():
 def run_sequence(BRD=(0.1,0.1), fp = './'):
 
     if 'DUT0001' in fp:
-        while True:
-            print ("New test board? Please perform sensing R calibration run, please remove FEMB from SMU (orange banana plug)")
-            yorn = input ("Is the orange banana plug removed? (Y/N)? : ")
-            if 'y' in yorn or 'Y' in yorn:
-                cfm = input ("type in 'confirm' : ")
-                if 'confirm' in cfm:
-                    break
+        #while True:
+        #    print ("New test board? Please perform sensing R calibration run, please remove FEMB from SMU (orange banana plug)")
+        #    yorn = input ("Is the orange banana plug removed? (Y/N)? : ")
+        #    if 'y' in yorn or 'Y' in yorn:
+        #        cfm = input ("type in 'confirm' : ")
+        #        if 'confirm' in cfm:
+        #            break
         ch1vs = [3.5,]
         ch3vs = [0.825] #0.843 --> 2.27V at cold
     else:
@@ -278,6 +281,7 @@ def run_sequence(BRD=(0.1,0.1), fp = './'):
 
         while True:
             smu.output_off()
+            time.sleep(2)
             prepare_smu(smu)
 
             # Step 3
@@ -320,7 +324,7 @@ def run_sequence(BRD=(0.1,0.1), fp = './'):
 
         if 'DUT0001' in fp:
             for result in result_d:
-                if abs(result['smu_current_set']) > 0.4: #1A output 
+                if abs(result['smu_current_set']) > 0.6: #1A output 
                     rsin = abs(round(result['dmm_data'][101]/result['smu_current_set'], 3))
                     rsout = abs(round(result['dmm_data'][104]/result['smu_current_set'],3))
                     break
@@ -332,14 +336,16 @@ def run_sequence(BRD=(0.1,0.1), fp = './'):
             with open(fbrdinfo , "wb") as f:
                 pickle.dump(BRDS, f)
 
-            while True:
-                print ("please reconnect FEMB to SMU (orange banana plug)")
-                yorn = input ("Is the orange banana plug inserted? (Y/N)? : ")
-                if 'y' in yorn or 'Y' in yorn:
-                    cfm = input ("type in 'confirm' : ")
-                    if 'confirm' in cfm:
-                        print ("Please rerun python top.py!")
-                        break
+            print ("Calibration is one. Please rerun python top.py!")
+            exit()
+            #while True:
+            #    print ("please reconnect FEMB to SMU (orange banana plug)")
+            #    yorn = input ("Is the orange banana plug inserted? (Y/N)? : ")
+            #    if 'y' in yorn or 'Y' in yorn:
+            #        cfm = input ("type in 'confirm' : ")
+            #        if 'confirm' in cfm:
+            #            print ("Please rerun python top.py!")
+            #            break
 
     #return result_d
 
@@ -359,7 +365,8 @@ if __name__ == "__main__":
 #    exit()
 
     #bn = input ('Please input batch number printed on the chip e.g. TI148 : ') 
-    bn = "TI328"
+    #bn = "TI328"
+    bn = "TI278"
     print (f"Regulator Batch: {bn}")
     bn = bn.replace(" ", "")
     fp = root + "/"+ bn + "/"
@@ -393,13 +400,14 @@ if __name__ == "__main__":
         else:
             dutno += 1
 
-    run_sequence_RT()
+#    run_sequence_RT()
 
     print ('please submerge DUT under LN2')
     while True:
         print ('please submerge DUT under LN2')
         y = input ("please input 'c' and click 'Enter' key to continue cold test: ")
         if 'c' in y or 'C' in y:
+            time.sleep(20)
             break
 
     run_sequence(BRD=BRD, fp = fn)
