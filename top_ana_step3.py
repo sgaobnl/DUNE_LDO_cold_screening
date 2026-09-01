@@ -21,6 +21,13 @@ def top_ana(fp='./TI278/results.all'):
     for chipkey in chipds.keys():
         if '_DUT0001' in chipkey:
             continue
+
+        ignore_list = ['BRD3_DUT0004.pkl', 'BRD3_DUT0006.pkl', 'BRD3_DUT0008.pkl', 'BRD3_DUT0020.pkl' ] #, 'BRD1_DUT0011.pkl']
+
+        if chipkey in ignore_list:
+            continue
+
+
         chip_num += 1
         datad = chipds[chipkey]
         #print (datad.keys())

@@ -366,7 +366,8 @@ if __name__ == "__main__":
 
     #bn = input ('Please input batch number printed on the chip e.g. TI148 : ') 
     #bn = "TI328"
-    bn = "TI278"
+    #bn = "TI278"
+    bn = "TI368"
     print (f"Regulator Batch: {bn}")
     bn = bn.replace(" ", "")
     fp = root + "/"+ bn + "/"

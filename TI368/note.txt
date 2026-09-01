@@ -1,0 +1,22 @@
+.//TI368//BRD1_DUT0005.pkl is retest of BRD2_DUT0003.pkl
+.//TI368//BRD2_DUT0004.pkl is retest of BRD1_DUT0004.pkl
+.//TI368//BRD2_DUT0004.pkl is retest of BRD1_DUT0004.pkl
+.//TI368//BRD3_DUT0006.pkl is retest of .//TI368//BRD3_DUT0005.pkl
+.//TI368//BRD1_DUT0010.pkl is retest of BRD2_DUT0007_FAIL
+.//TI368//BRD2_DUT0008.pkl invalid
+.//TI368//BRD2_DUT0009.pkl invali, terminated in the middled
+.//TI368//BRD2_DUT0010.pkl invalid @ RT
+.//TI368//BRD2_DUT0011.pkl invalid , same result as BRD2_DUT0008.pkl,
+terminated in the middle 
+
+.//TI368//BRD3_DUT0011.pkl is retest of .//TI368//BRD3_DUT0010.pkl, no
+hardware change, just repeat the test. 
+
+.//TI368//BRD1_DUT0016.pkl is retest of .//TI368//BRD1_DUT0015.pkl, , no
+hardware change, just repeat the test. terminated in the middle. 
+
+
+//TI368//BRD1_DUT0021.pkl: observed 3.4V 1st power-up at cold. Test is
+terminated. 
+//TI368//BRD1_DUT0022.pkl: retested of BRD1_DUT0021.pkl.back to normal. 
+
